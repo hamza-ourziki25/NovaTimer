@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTimer</title>
+    <meta name="description" content="NovaTimer: A high-precision, persistent countdown timer with a premium glassmorphic interface. Save your events locally and never miss a beat.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="header">
+            <div class="logo-box">
+                <img src="logo.png" alt="NovaTimer Logo" id="app-logo">
+                <h1 class="app-title">NovaTimer</h1>
+            </div>
+            <p class="tagline">Temporal tracking, redefined.</p>
+        </header>
+
+        <section id="timer-display" class="glass-panel">
+            <h2 id="event-title">Final Countdown</h2>
+            <div class="countdown-grid">
+                <div class="timer-segment">
+                    <span id="days" class="time-val">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="timer-segment">
+                    <span id="hours" class="time-val">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="timer-segment">
+                    <span id="minutes" class="time-val">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="timer-segment">
+                    <span id="seconds" class="time-val">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <section id="controls" class="glass-panel">
+            <form id="timer-form">
+                <div class="input-group">
+                    <label for="event-input">Event Name</label>
+                    <input type="text" id="event-input" placeholder="What are we waiting for?" required maxlength="30">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="date-input">Target Date</label>
+                        <input type="date" id="date-input" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="time-input">Target Time</label>
+                        <input type="time" id="time-input" required>
+                    </div>
+                </div>
+                <button type="submit" id="start-btn" class="primary-btn">Initialize Sequence</button>
+            </form>
+            <button id="reset-btn" class="secondary-btn hidden">Reset Timer</button>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 NovaTimer. Data persisted via LocalStorage.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
